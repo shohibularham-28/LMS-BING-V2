@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
+<title>Latihan PSAS 1 Bahasa Inggris Kelas X – Paket C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#1c1b22;
+    --paper:#f6f4ee;
+    --paper-card:#ffffff;
+    --line:#e4e1d6;
+    --muted:#7b7768;
+    --navy:#161a2e;
+    --cream:#f3ead9;
+    --good:#1f9d68;
+    --good-bg:#e7f6ee;
+    --bad:#d5473a;
+    --bad-bg:#fceceb;
+
+    --t1:#7c5cd6;
+    --t1-bg:#f2eefb;
+    --t2:#0e9488;
+    --t2-bg:#e9f7f5;
+    --t3:#c98a1f;
+    --t3-bg:#fbf1de;
+    --t4:#d1477a;
+    --t4-bg:#fbeaf1;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;
+    padding-bottom:96px;
+  }
+  input, textarea, select{
+    -webkit-user-select:text;
+    -moz-user-select:text;
+    -ms-user-select:text;
+    user-select:text;
+  }
+  img{ -webkit-user-drag:none; pointer-events:none; }
+
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px;}
+
+  .cover{
+    background:var(--navy); color:var(--cream);
+    padding:40px 0 30px; border-bottom:6px solid var(--t1);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    letter-spacing:.14em; text-transform:uppercase; color:#a9a6c4; margin-bottom:10px;
+  }
+  .cover h1{
+    font-size:clamp(24px,4.2vw,32px); font-weight:600; line-height:1.18; max-width:640px;
+  }
+  .cover p.desc{ color:#c9c6da; max-width:560px; margin-top:12px; font-size:14.5px; }
+  .id-card{
+    margin-top:22px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16);
+    border-radius:14px; padding:16px 18px; display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  @media (max-width:520px){ .id-card{grid-template-columns:1fr;} }
+  .id-field label{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:11px;
+    letter-spacing:.08em; text-transform:uppercase; color:#a9a6c4; margin-bottom:6px;
+  }
+  .id-field input{
+    width:100%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2);
+    border-radius:8px; padding:10px 12px; color:#fff; font-size:16px; font-family:'Inter',sans-serif; outline:none;
+  }
+  .id-field input::placeholder{color:#8b88a3;}
+  .id-field input:focus{border-color:var(--t3);background:rgba(255,255,255,.13);}
+
+  .progress-shell{
+    position:sticky; top:0; z-index:30; background:var(--paper);
+    border-bottom:1px solid var(--line); padding:10px 0;
+  }
+  .progress-inner{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .progress-track{ flex:1 1 140px; height:8px; background:var(--line); border-radius:99px; overflow:hidden; min-width:100px; }
+  .progress-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--t1),var(--t4)); transition:width .3s ease; }
+  .progress-label{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); white-space:nowrap; }
+  .palette-toggle{
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600;
+    background:#fff; border:1px solid var(--line); color:var(--ink);
+    padding:6px 12px; border-radius:99px; cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;
+    display:flex; align-items:center; gap:6px;
+  }
+  .palette-toggle:hover{background:#f3f1ea; border-color:#d7d3c4;}
+
+  .hide-bar-btn{
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600;
+    background:var(--navy); border:1px solid var(--navy); color:#fff;
+    padding:6px 12px; border-radius:99px; cursor:pointer;
+    transition:background .15s ease, opacity .15s ease;
+    display:flex; align-items:center; gap:6px; margin-left:auto; flex-shrink:0;
+  }
+  .hide-bar-btn:hover{background:#232849;}
+  .progress-shell.bar-hidden .progress-inner > *:not(.hide-bar-row),
+  .progress-shell.bar-hidden .palette-panel{ display:none !important; }
+  .progress-shell.bar-hidden .progress-inner{ justify-content:flex-end; }
+  .hide-bar-row{ display:flex; margin-left:auto; }
+  .progress-shell.bar-hidden{ padding:6px 0; }
+
+  .timer-badge{
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:var(--ink);
+    background:#eef0fb; border:1px solid #c9cdf0; padding:6px 12px; border-radius:99px; white-space:nowrap;
+  }
+  .timer-badge.warn{background:var(--t3-bg); border-color:var(--t3); color:#7a4e0a;}
+  .timer-badge.danger{background:var(--bad-bg); border-color:var(--bad); color:var(--bad); animation:timerPulse 1s infinite;}
+  .timer-badge.paused{background:#fff3cd; border-color:#ffeeba; color:#856404;}
+  @keyframes timerPulse{ 0%,100%{opacity:1;} 50%{opacity:.55;} }
+
+  .palette-panel{
+    display:none; background:var(--paper-card); border:1px solid var(--line); border-radius:12px;
+    padding:16px; margin-top:14px;
+  }
+  .palette-panel.open{display:block;}
+  .palette-legend{
+    display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);
+    margin-bottom:12px; font-family:'JetBrains Mono',monospace;
+  }
+  .palette-legend span{display:inline-flex; align-items:center; gap:5px;}
+  .legend-dot{width:9px; height:9px; border-radius:3px; display:inline-block;}
+  .palette-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:8px; }
+  .pnum{
+    aspect-ratio:1; border-radius:8px; border:1.5px solid var(--line); background:#fff;
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; color:var(--muted);
+    cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .1s ease;
+  }
+  .pnum:hover{transform:translateY(-1px);}
+  .pnum.pn-current{border-color:var(--navy); border-width:2px; color:var(--navy);}
+  .pnum.pn-answered{background:#eef0fb; border-color:#c9cdf0; color:var(--navy);}
+  .pnum.pn-correct{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  .pnum.pn-incorrect{background:var(--bad-bg); border-color:var(--bad); color:var(--bad);}
+
+  .results{
+    display:none; background:var(--paper-card); border:1px solid var(--line); border-radius:14px;
+    padding:24px 26px; margin:24px 0 6px; text-align:center;
+  }
+  .results.show{display:block;}
+  .results .score-big{ font-family:'Fraunces',serif; font-size:48px; font-weight:700; line-height:1; color:var(--navy); margin-bottom:6px; }
+  .results .score-sub{color:var(--muted); font-size:14px; margin-bottom:14px;}
+  .results .score-msg{ font-size:15px; font-weight:600; padding:9px 16px; border-radius:99px; display:inline-block; }
+  .submit-row{margin-top:18px; display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .submit-row .primary{padding:12px 22px; font-size:14.5px;}
+  .submit-row .primary:disabled{opacity:.55; cursor:not-allowed; transform:none;}
+  .send-note{font-family:'JetBrains Mono',monospace; font-size:12.5px; min-height:16px;}
+  .send-note.ok{color:var(--good);}
+  .send-note.err{color:var(--bad);}
+  .retry-send{border-color:var(--bad); color:var(--bad);}
+  .retry-send:hover{background:var(--bad-bg);}
+
+  .stage{margin-top:22px;}
+  .stage-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+  .genre-tag{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase;
+    padding:5px 11px; border-radius:99px; font-weight:600;
+  }
+  .stage-index{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); }
+
+  .pin-toggle{
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:600;
+    background:#fff; border:1px solid var(--line); color:var(--ink);
+    padding:6px 11px; border-radius:99px; cursor:pointer;
+    display:flex; align-items:center; gap:5px; margin-left:auto; flex-shrink:0;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .pin-toggle:hover{background:#f3f1ea; border-color:#d7d3c4;}
+  .pin-toggle.active{background:var(--t1-bg); border-color:var(--t1); color:var(--t1);}
+  .pin-toggle .pin-ic{font-size:13px; line-height:1; transform:rotate(0deg); transition:transform .15s ease;}
+  .pin-toggle.active .pin-ic{transform:rotate(35deg);}
+
+  .pin-spacer{display:none;}
+
+  .stage.pin-mode{position:relative;}
+  .stage.pin-mode .passage{padding-bottom:54vh;}
+  .stage.pin-mode .q-card{
+    position:fixed; left:50%; bottom:0; transform:translateX(-50%);
+    width:calc(100% - 40px); max-width:780px; margin:0;
+    height:50vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    z-index:35; border-radius:16px 16px 0 0;
+    box-shadow:0 -10px 26px rgba(28,27,34,.18);
+    padding-bottom:26px;
+  }
+  @media (max-width:640px){
+    .stage.pin-mode .q-card{width:calc(100% - 20px); height:50vh;}
+    .stage.pin-mode .passage{padding-bottom:52vh;}
+  }
+
+  .passage{
+    background:var(--paper-card); border:1px solid var(--line); border-left-width:5px;
+    border-radius:10px; padding:20px 22px; margin-bottom:20px; font-size:14.5px;
+  }
+  .passage h3{font-size:17px; margin-bottom:10px; font-weight:600;}
+  .passage p{margin:0 0 11px; color:#33313c; text-align:justify; text-indent:1.5em;}
+  .passage p:last-child{margin-bottom:0;}
+  .passage .meta{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); margin-bottom:12px; letter-spacing:.03em;
+  }
+  .passage-img{
+    display:block; width:100%; max-width:420px; margin:0 auto; border-radius:8px;
+    border:1px solid var(--line);
+  }
+  .q-image{
+    display:block; max-width:360px; width:100%; margin:10px 0 14px 44px; border-radius:8px;
+    border:1px solid var(--line);
+  }
+  @media (max-width:640px){ .q-image{ margin-left:0; max-width:100%; } }
+
+  .q-card{
+    background:var(--paper-card); border:1px solid var(--line); border-radius:12px;
+    padding:20px 22px 22px; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .q-card.correct{border-color:var(--good); box-shadow:0 0 0 1px var(--good);}
+  .q-card.incorrect{border-color:var(--bad); box-shadow:0 0 0 1px var(--bad);}
+
+  .q-top{display:flex; gap:12px; align-items:flex-start; margin-bottom:14px; flex-wrap:wrap;}
+  .q-num{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px;
+    min-width:32px; height:32px; border-radius:99px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .q-prompt{font-size:16px; font-weight:600; padding-top:4px;}
+  .q-hint{ font-size:12px; color:var(--muted); font-style:italic; margin:-6px 0 12px 44px; }
+
+  .options{display:flex; flex-direction:column; gap:9px; margin-left:44px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:10px; padding:10px 13px; border:1px solid var(--line); border-radius:8px;
+    cursor:pointer; font-size:14.5px; background:#fff; transition:background .15s ease, border-color .15s ease;
+  }
+  .opt:hover{background:#faf9f5;}
+  .opt input{margin-top:3px; accent-color:currentColor; flex-shrink:0;}
+  .opt.selected{background:#f1eefc; border-color:var(--t1);}
+  .opt.opt-correct{background:var(--good-bg); border-color:var(--good);}
+  .opt.opt-wrong{background:var(--bad-bg); border-color:var(--bad);}
+  .opt .tag{
+    margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.05em; font-weight:700; padding-left:8px;
+  }
+  .opt.opt-correct .tag{color:var(--good);}
+  .opt.opt-wrong .tag{color:var(--bad);}
+  .opt input:disabled{cursor:default;}
+  .opt.locked{cursor:default;}
+  .opt-text-wrap{display:flex; flex-direction:column; gap:7px; flex:1;}
+  .opt-img{display:block; max-width:200px; max-height:160px; border-radius:6px; border:1px solid var(--line); object-fit:contain;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 10px;}
+    .stage{margin-top:16px;}
+    .passage{padding:14px 12px; font-size:15.5px; line-height:1.6;}
+    .passage p{text-indent:1.2em;}
+    .passage h3{font-size:16.5px;}
+    .q-card{padding:16px 14px 18px;}
+    .q-top{gap:10px; margin-bottom:12px;}
+    .q-num{min-width:28px; height:28px; font-size:13px;}
+    .q-prompt{font-size:15.5px; line-height:1.42;}
+    .q-hint{margin-left:0; margin-top:2px; line-height:1.4;}
+    .options{margin-left:0; gap:8px;}
+    .opt{padding:11px 12px; font-size:15px; line-height:1.4; gap:9px;}
+    .matrix{margin-left:0;}
+    .match-box{margin-left:0;}
+    .answer-note{margin-left:0;}
+  }
+
+  .matrix{margin-left:44px; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .matrix table{width:100%; border-collapse:collapse; font-size:14px;}
+  .matrix th{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); background:#faf9f5; padding:9px 10px; text-align:center; border-bottom:1px solid var(--line);
+  }
+  .matrix th:first-child{text-align:left;}
+  .matrix td{padding:10px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  .matrix tr:last-child td{border-bottom:none;}
+  .matrix td.stmt{color:#33313c;}
+  .matrix td.pick{text-align:center; width:90px;}
+  .matrix td.pick.right-cell{background:var(--good-bg);}
+  .matrix td.pick.wrong-cell{background:var(--bad-bg);}
+  .matrix input{accent-color:currentColor;}
+
+  .match-box{margin-left:44px; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .match-box table{width:100%; border-collapse:collapse; font-size:14px;}
+  .match-box th{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted); background:#faf9f5; padding:9px 10px; text-align:left; border-bottom:1px solid var(--line);
+  }
+  .match-box td{padding:10px; border-bottom:1px solid var(--line); vertical-align:middle;}
+  .match-box tr:last-child td{border-bottom:none;}
+  .match-box td.word{color:#33313c; font-weight:600; width:150px;}
+  .match-box select{
+    width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--line); font-family:'Inter',sans-serif;
+    font-size:14px; background:#fff; color:var(--ink);
+  }
+  .match-box tr.right-row td.word{background:var(--good-bg);}
+  .match-box tr.wrong-row td.word{background:var(--bad-bg);}
+  .match-choices{margin:10px 0 0 44px; font-size:12.5px; color:var(--muted);}
+  .match-choices div{margin-bottom:2px;}
+
+  .answer-note{
+    margin:12px 0 0 44px; font-size:13px; padding:9px 12px; border-radius:8px;
+    background:var(--bad-bg); color:#8a2e26; display:none;
+  }
+  .answer-note.show{display:block;}
+  .answer-note b{color:var(--bad);}
+
+  .nav-bar{
+    position:fixed; bottom:0; left:0; right:0; z-index:40;
+    background:var(--navy); border-top:1px solid rgba(255,255,255,.1); padding:8px 0;
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:nowrap; }
+  button.navbtn{
+    background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.2);
+    padding:9px 14px; border-radius:99px; font-size:13px; cursor:pointer;
+    font-family:'Inter',sans-serif; font-weight:600; transition:background .15s ease;
+    flex:1 1 0; text-align:center; white-space:nowrap;
+  }
+  button.navbtn:hover{background:rgba(255,255,255,.16);}
+  button.navbtn:disabled{opacity:.35; cursor:not-allowed;}
+  button.primary{
+    background:var(--t3); color:#241a05; border:none; font-weight:700;
+    padding:9px 14px; border-radius:99px; font-size:13px; cursor:pointer;
+    font-family:'Inter',sans-serif; transition:transform .12s ease, background .15s ease;
+    flex:1 1 0; white-space:nowrap;
+  }
+  button.primary:hover{transform:translateY(-1px); background:#dc9b28;}
+  button.primary:disabled{opacity:.5; cursor:not-allowed; transform:none;}
+  button.ghost{
+    background:transparent; color:#c9c6da; border:1px solid rgba(255,255,255,.25);
+    padding:9px 12px; border-radius:99px; font-size:13px; cursor:pointer; font-family:'Inter',sans-serif;
+    flex:0 0 auto; white-space:nowrap;
+  }
+  button.ghost:hover{border-color:rgba(255,255,255,.5); color:#fff;}
+
+  @media (max-width:480px){
+    body{padding-bottom:70px;}
+    .nav-bar{padding:7px 0;}
+    .nav-inner{gap:5px;}
+    button.navbtn, button.primary, button.ghost{ padding:8px 6px; font-size:11.5px; }
+    button.ghost{flex:0 0 auto; padding:8px 9px;}
+  }
+
+  ::selection{background:var(--cream);}
+
+  /* Confirmation Modal */
+  .confirm-modal{
+    position:fixed; inset:0; z-index:200; background:rgba(15, 18, 30, 0.75);
+    display:none; align-items:flex-start; justify-content:center; padding:20px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    backdrop-filter: blur(4px);
+  }
+  .confirm-modal.show{ display:flex; }
+  .confirm-card{
+    background:var(--paper-card); border:1px solid var(--line); border-radius:16px;
+    padding:24px 26px; max-width:420px; width:100%; box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);
+    margin:auto 0; max-height:calc(100vh - 40px); overflow-y:auto; -webkit-overflow-scrolling:touch;
+    text-align:center;
+  }
+  .confirm-card h2{ font-size:20px; font-weight:700; color:var(--navy); margin-bottom:10px; }
+  .confirm-card p{ font-size:14.5px; color:var(--muted); margin-bottom:20px; line-height:1.5; }
+  .confirm-actions{ display:flex; gap:10px; justify-content:center; }
+  .confirm-actions button{ flex:1; padding:10px 16px; font-size:14px; border-radius:99px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; }
+  .btn-cancel{ background:var(--paper); border:1px solid var(--line); color:var(--ink); }
+  .btn-cancel:hover{ background:#e8e5dc; }
+  .btn-confirm{ background:var(--good); border:none; color:#fff; }
+  .btn-confirm:hover{ background:#198256; }
+
+
+  .passage p.plabel{text-indent:0; margin:14px 0 6px;}
+  .passage ul, .passage ol{margin:0 0 11px; padding-left:28px; color:#33313c;}
+  .passage li{margin-bottom:5px;}
+
+.essay-box{margin-left:44px;width:calc(100% - 44px);padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:15px/1.5 'Inter',sans-serif;resize:vertical;}
+  @media (max-width:640px){.essay-box{margin-left:0;width:100%;}}
+
+  /* ===== Koneksi LMS: identitas siswa + status simpan ===== */
+  .ident-card{background:var(--paper-card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 14px;}
+  .ident-title{font:700 15px 'Inter',sans-serif;color:var(--navy);margin:0 0 4px;}
+  .ident-note{font:13px/1.5 'Inter',sans-serif;color:var(--muted);margin:0 0 12px;}
+  .ident-note .ok{color:var(--good);font-weight:600;}
+  .ident-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:640px){.ident-grid{grid-template-columns:1fr;}}
+  .ident-grid label{display:flex;flex-direction:column;gap:5px;font:600 12px 'Inter',sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+  .ident-grid input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:500 15px 'Inter',sans-serif;color:var(--ink);background:#fff;text-transform:none;letter-spacing:0;}
+  .ident-grid input:focus{outline:2px solid var(--t1);outline-offset:1px;}
+  .ident-grid input:disabled{background:var(--paper);color:var(--muted);}
+  .ident-warn{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--bad-bg);color:var(--bad);font:600 13px 'Inter',sans-serif;}
+  .save-status{margin:0 0 14px;padding:11px 14px;border-radius:12px;font:600 14px/1.5 'Inter',sans-serif;border:1px solid transparent;}
+  .save-status.ok{background:var(--good-bg);color:var(--good);border-color:#bfe6d2;}
+  .save-status.wait{background:#eef0fb;color:var(--navy);border-color:#c9cdf0;}
+  .save-status.warn{background:#fff6e5;color:#8a5a00;border-color:#f1d9a4;}
+  .save-status.err{background:var(--bad-bg);color:var(--bad);border-color:#f3c4bf;}
+  .save-status button{margin-left:8px;padding:5px 12px;border-radius:99px;border:1px solid currentColor;background:#fff;color:inherit;font:600 12px 'Inter',sans-serif;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div id="confirmModal" class="confirm-modal">
+  <div class="confirm-card">
+    <h2 id="confirmTitle">Submit Answers</h2>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn-cancel" id="cancelSubmitBtn">Cancel</button>
+      <button type="button" class="btn-confirm" id="confirmSubmitBtn">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="progress-shell">
+  <div class="wrap progress-inner">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 40 answered</div>
+    <button type="button" class="palette-toggle" id="paletteToggleBtn"><span>Show all numbers</span></button>
+    <button type="button" class="hide-bar-btn hide-bar-row" id="hideBarBtn"><span>Hide Bar</span></button>
+  </div>
+  <div class="wrap">
+    <div class="palette-panel" id="palettePanel">
+      <div class="palette-legend">
+        <span><span class="legend-dot" style="background:#fff;border:1.5px solid var(--line);"></span>Not answered</span>
+        <span><span class="legend-dot" style="background:#eef0fb;border:1.5px solid #c9cdf0;"></span>Answered</span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="ident-card" id="identCard">
+    <div class="ident-title">Identitas Pengerjaan</div>
+    <div class="ident-note" id="identNote">Isi nama dan kelas dulu. Nilai dikirim ke guru saat kamu menekan Submit. (Kalau sudah login LMS, nama &amp; kelas terisi otomatis.)</div>
+    <div class="ident-grid" id="identFields">
+      <label>Nama<input type="text" id="identNama" placeholder="Nama lengkap" autocomplete="name"></label>
+      <label>Kelas<input type="text" id="identKelas" list="identKelasList" placeholder="Pilih / ketik kelas" autocomplete="off"></label>
+      <datalist id="identKelasList"></datalist>
+    </div>
+    <div class="ident-warn" id="identWarn" style="display:none;"></div>
+  </div>
+  <div id="resultsBox" class="results">
+    <div class="score-big" id="scoreBig">0</div>
+    <div class="score-sub" id="scoreSub">Final Score (0-100)</div>
+    <div class="score-msg" id="scoreMsg"></div>
+  </div>
+  <div class="save-status" id="saveStatus" style="display:none;"></div>
+  <div class="stage" id="stage"></div>
+</div>
+
+<div class="nav-bar">
+  <div class="wrap nav-inner">
+    <button class="ghost" id="resetBtn" type="button" style="display:none;">Reset</button>
+    <button class="navbtn" id="prevBtn" type="button">&larr; Prev</button>
+    <button class="navbtn" id="nextBtn" type="button">Next &rarr;</button>
+    <button class="primary" id="submitBtn" type="button">Submit</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Latihan PSAS 1 B. Inggris Kelas X (Paket C): 8 teks x 5 PG = 40 pilihan ganda, tanpa uraian. */
+const DATA = [
+ {
+  "tag": "Tips",
+  "color": "#7c5cd6",
+  "bg": "#f2eefb",
+  "meta": "Text 1 of 8 · Tips Text (Hearing Health) · Questions 1–5",
+  "title": "Smart Habits to Protect Your Hearing",
+  "passage": [
+   "Hearing loss does not only happen to older people. Listening to loud music through earphones for hours can slowly damage the tiny parts inside our ears, and this damage cannot be repaired. To protect your hearing, try these smart habits:",
+   "<p><b>1. Follow the 60-60 Rule.</b> Keep the volume of your earphones at no more than 60 percent and listen for no longer than 60 minutes at a time. Then, give your ears a break.</p>",
+   "<p><b>2. Choose Comfortable Earphones.</b> Pick earphones that fit well so that you do not need to turn up the volume to hear clearly. Headphones that cover the ears may be a safer choice than tiny earbuds.</p>",
+   "<p><b>3. Move Away from Loud Noise.</b> At a concert or on a busy road, stand far from the speakers and wear earplugs when the sound is too loud.</p>",
+   "<p><b>4. Clean Your Ears Gently.</b> Wipe only the outer part of your ears with a soft cloth. Do not push cotton buds deep inside because they can hurt the eardrum.</p>",
+   "<p><b>5. Watch for Warning Signs.</b> If your ears ring or sound muffled after listening to music, rest in a quiet place and visit a doctor if the problem continues.</p>"
+  ],
+  "questions": [
+   {
+    "id": "q1",
+    "no": 1,
+    "prompt": "What is the main purpose of the text above?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To persuade readers to buy expensive headphones"
+     },
+     {
+      "k": "B",
+      "t": "To explain how musical instruments produce sound"
+     },
+     {
+      "k": "C",
+      "t": "To compare concerts with listening to music at home"
+     },
+     {
+      "k": "D",
+      "t": "To give practical advice for protecting our hearing"
+     },
+     {
+      "k": "E",
+      "t": "To report the results of a hearing test at school"
+     }
+    ],
+    "correct": "D"
+   },
+   {
+    "id": "q2",
+    "no": 2,
+    "prompt": "According to the text, how long should we listen to music at a time?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "No longer than 60 minutes"
+     },
+     {
+      "k": "B",
+      "t": "Up to five hours without a break"
+     },
+     {
+      "k": "C",
+      "t": "Only ten minutes every week"
+     },
+     {
+      "k": "D",
+      "t": "As long as the volume is below 100 percent"
+     },
+     {
+      "k": "E",
+      "t": "Until our ears start ringing"
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q3",
+    "no": 3,
+    "prompt": "Which of the following is NOT mentioned as a way to protect our hearing?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Keeping the volume at 60 percent or lower"
+     },
+     {
+      "k": "B",
+      "t": "Wearing earplugs near loud speakers"
+     },
+     {
+      "k": "C",
+      "t": "Listening to music only while we are sleeping"
+     },
+     {
+      "k": "D",
+      "t": "Wiping only the outer part of the ears"
+     },
+     {
+      "k": "E",
+      "t": "Resting in a quiet place when the ears ring"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q4",
+    "no": 4,
+    "prompt": "“If your ears ring or sound muffled after listening to music, rest in a quiet place.”<br>What is the closest meaning of the word “muffled” in the context above?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Sharp"
+     },
+     {
+      "k": "B",
+      "t": "Clear"
+     },
+     {
+      "k": "C",
+      "t": "Loud"
+     },
+     {
+      "k": "D",
+      "t": "Sweet"
+     },
+     {
+      "k": "E",
+      "t": "Unclear"
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q5",
+    "no": 5,
+    "prompt": "“Do not push cotton buds deep inside because they can hurt the eardrum.”<br>The sentence above uses an imperative pattern to …",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Ask for permission to use something"
+     },
+     {
+      "k": "B",
+      "t": "Give a warning not to do something"
+     },
+     {
+      "k": "C",
+      "t": "Express a wish for the future"
+     },
+     {
+      "k": "D",
+      "t": "Retell an event in the past"
+     },
+     {
+      "k": "E",
+      "t": "Announce a new school rule"
+     }
+    ],
+    "correct": "B"
+   }
+  ]
+ },
+ {
+  "tag": "Exposition",
+  "color": "#0e9488",
+  "bg": "#e9f7f5",
+  "meta": "Text 2 of 8 · Exposition Text (Local Tubers) · Questions 6–10",
+  "title": "Why Local Tubers Deserve More Attention",
+  "passage": [
+   "Tubers such as cassava, sweet potatoes, and taro have been part of Indonesian meals for generations, yet many people see them only as snacks. In fact, these tubers are good sources of dietary fiber, which helps us feel full longer and keeps our digestion running smoothly. They also release energy slowly, so we do not feel tired quickly after eating. Moreover, tubers are cheap and easy to grow, even in small yards. However, raw cassava contains natural substances that can be harmful, so it must always be peeled and cooked thoroughly before eating. Replacing some of our daily rice with boiled or steamed tubers is a practical way to add variety to our meals."
+  ],
+  "questions": [
+   {
+    "id": "q6",
+    "no": 6,
+    "prompt": "According to the text, why are tubers good for our body?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "They contain no natural substances at all."
+     },
+     {
+      "k": "B",
+      "t": "They give instant energy that disappears quickly."
+     },
+     {
+      "k": "C",
+      "t": "They can be eaten raw without any preparation."
+     },
+     {
+      "k": "D",
+      "t": "They are mostly imported from other countries."
+     },
+     {
+      "k": "E",
+      "t": "They provide dietary fiber and release energy slowly."
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q7",
+    "no": 7,
+    "prompt": "Which of the following is NOT mentioned as an advantage of tubers?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Helping us feel full longer"
+     },
+     {
+      "k": "B",
+      "t": "Making people grow taller very quickly"
+     },
+     {
+      "k": "C",
+      "t": "Keeping our digestion running smoothly"
+     },
+     {
+      "k": "D",
+      "t": "Being cheap to buy"
+     },
+     {
+      "k": "E",
+      "t": "Growing easily even in small yards"
+     }
+    ],
+    "correct": "B"
+   },
+   {
+    "id": "q8",
+    "no": 8,
+    "prompt": "According to the text, what must we do before eating cassava?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Freeze it overnight"
+     },
+     {
+      "k": "B",
+      "t": "Soak it in sugar water"
+     },
+     {
+      "k": "C",
+      "t": "Eat it raw to keep the nutrients"
+     },
+     {
+      "k": "D",
+      "t": "Peel it and cook it thoroughly"
+     },
+     {
+      "k": "E",
+      "t": "Mix it with rice immediately"
+     }
+    ],
+    "correct": "D"
+   },
+   {
+    "id": "q9",
+    "no": 9,
+    "prompt": "“Replacing some of our daily rice with boiled or steamed tubers is a practical way to add variety to our meals.”<br>What can we infer from this sentence?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "We can make our meals more varied without making big changes."
+     },
+     {
+      "k": "B",
+      "t": "Rice is harmful and must never be eaten."
+     },
+     {
+      "k": "C",
+      "t": "Tubers can only be eaten for breakfast."
+     },
+     {
+      "k": "D",
+      "t": "Boiled tubers are less healthy than fried ones."
+     },
+     {
+      "k": "E",
+      "t": "Eating a variety of food is useful only for adults."
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q10",
+    "no": 10,
+    "prompt": "Which of the following best defines “dietary fiber” based on the context?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "A sweet liquid that gives the body instant energy"
+     },
+     {
+      "k": "B",
+      "t": "A kind of oil that is used for frying food"
+     },
+     {
+      "k": "C",
+      "t": "A part of plant food that helps us feel full and keeps digestion smooth"
+     },
+     {
+      "k": "D",
+      "t": "A chemical that makes food last for months"
+     },
+     {
+      "k": "E",
+      "t": "A vitamin that is found only in meat"
+     }
+    ],
+    "correct": "C"
+   }
+  ]
+ },
+ {
+  "tag": "Recount",
+  "color": "#c98a1f",
+  "bg": "#fbf1de",
+  "meta": "Text 3 of 8 · Recount Text (First Aid) · Questions 11–15",
+  "title": "My First Experience Learning First Aid Equipment",
+  "passage": [
+   "Last month, I joined the Youth Red Cross at my school to learn how to help people in emergencies. On my very first day, I felt extremely nervous when I opened the first aid box. There were so many unfamiliar items, and I had no idea what each of them was for. Worried about making a mistake, I approached our trainer, Mr. Hadi, to ask for guidance. Mr. Hadi was very kind and spent an hour teaching me the basic functions of key first aid tools.",
+   "<p>First, he showed me how to use the <b>triangular bandage</b> correctly, emphasizing how to tie it firmly but not too tightly to support an injured arm. Second, he introduced me to the <b>digital thermometer</b>, explaining how it measures body temperature quickly and safely when it is placed under the arm. Third, he taught me how to use the <b>antiseptic solution</b> carefully, instructing me to clean the wound with clean water first and then apply a small amount to the cleaned skin to prevent infection.</p>",
+   "Armed with this knowledge, I practiced with my friends every week. By understanding the proper function of each tool, I avoided mistakes, gained confidence, and felt ready to help others. My training turned out to be a valuable learning experience."
+  ],
+  "questions": [
+   {
+    "id": "q11",
+    "no": 11,
+    "prompt": "What is the main purpose of the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To describe the design and history of a first aid box"
+     },
+     {
+      "k": "B",
+      "t": "To explain the medical treatment of serious diseases"
+     },
+     {
+      "k": "C",
+      "t": "To retell the author’s experience in learning to use first aid tools"
+     },
+     {
+      "k": "D",
+      "t": "To persuade readers to buy expensive medical equipment"
+     },
+     {
+      "k": "E",
+      "t": "To report the results of a health survey conducted last month"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q12",
+    "no": 12,
+    "prompt": "Why did the author feel nervous when opening the first aid box?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "The first aid box was too heavy for the author to carry"
+     },
+     {
+      "k": "B",
+      "t": "Mr. Hadi told the author to leave the training room"
+     },
+     {
+      "k": "C",
+      "t": "The items inside the box were broken and dirty"
+     },
+     {
+      "k": "D",
+      "t": "The author forgot to bring a notebook and a pen"
+     },
+     {
+      "k": "E",
+      "t": "The author saw many unfamiliar items and did not know what each was for"
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q13",
+    "no": 13,
+    "prompt": "Who helped the author understand the functions of the first aid tools?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "The school nurse at the clinic"
+     },
+     {
+      "k": "B",
+      "t": "A trainer named Mr. Hadi"
+     },
+     {
+      "k": "C",
+      "t": "A classmate who had joined the club before"
+     },
+     {
+      "k": "D",
+      "t": "The principal of the school"
+     },
+     {
+      "k": "E",
+      "t": "A doctor from a nearby hospital"
+     }
+    ],
+    "correct": "B"
+   },
+   {
+    "id": "q14",
+    "no": 14,
+    "prompt": "According to the text, what is the primary function of the digital thermometer?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To measure body temperature quickly and safely"
+     },
+     {
+      "k": "B",
+      "t": "To support an injured arm firmly"
+     },
+     {
+      "k": "C",
+      "t": "To clean a wound and prevent infection"
+     },
+     {
+      "k": "D",
+      "t": "To measure the weight of small children"
+     },
+     {
+      "k": "E",
+      "t": "To check the speed of a heartbeat from far away"
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q15",
+    "no": 15,
+    "prompt": "What positive outcome did the author achieve after learning the correct functions of the tools?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "The author won a national first aid competition"
+     },
+     {
+      "k": "B",
+      "t": "The author became a professional doctor at a hospital"
+     },
+     {
+      "k": "C",
+      "t": "The author opened a first aid training center"
+     },
+     {
+      "k": "D",
+      "t": "The author avoided mistakes and gained the confidence to help others"
+     },
+     {
+      "k": "E",
+      "t": "The author stopped joining the Youth Red Cross"
+     }
+    ],
+    "correct": "D"
+   }
+  ]
+ },
+ {
+  "tag": "Descriptive",
+  "color": "#d1477a",
+  "bg": "#fbeaf1",
+  "meta": "Text 4 of 8 · Descriptive Text (Person) · Questions 16–20",
+  "title": "An Outstanding Student",
+  "passage": [
+   "Rafi Alamsyah is an outstanding eleventh-grade student at SMA Tunas Bangsa. He is 17 years old and has a tall, thin figure with short curly hair and deep dimples. He always wears a neat uniform with a green lanyard around his neck, and his polite manner makes people feel comfortable around him. Rafi is known as an outgoing and reliable student. He ranks among the top ten in his class and has been the chairperson of the School Health Club since last year. Besides leading the club, he often invites classmates to join morning exercise and teaches them how to read food labels. His teachers admire him because he is responsible, generous, and always keeps his promises.",
+   "After graduating, Rafi dreams of becoming a pediatric nurse so that he can take care of sick children."
+  ],
+  "questions": [
+   {
+    "id": "q16",
+    "no": 16,
+    "prompt": "What is the main purpose of the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To describe the appearance, personality, and activities of Rafi"
+     },
+     {
+      "k": "B",
+      "t": "To tell a student’s experience of joining a health seminar"
+     },
+     {
+      "k": "C",
+      "t": "To persuade readers to join the School Health Club"
+     },
+     {
+      "k": "D",
+      "t": "To explain how to read food labels correctly"
+     },
+     {
+      "k": "E",
+      "t": "To report the results of a national nursing exam"
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q17",
+    "no": 17,
+    "prompt": "Which statement about Rafi’s physical appearance is TRUE according to the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "He is short and has long straight hair"
+     },
+     {
+      "k": "B",
+      "t": "He wears glasses and a red cap"
+     },
+     {
+      "k": "C",
+      "t": "He is 16 years old with a round face"
+     },
+     {
+      "k": "D",
+      "t": "He is tall and thin, with short curly hair and deep dimples"
+     },
+     {
+      "k": "E",
+      "t": "He has a stocky figure and a thick beard"
+     }
+    ],
+    "correct": "D"
+   },
+   {
+    "id": "q18",
+    "no": 18,
+    "prompt": "“Rafi is known as an outgoing and reliable student.”<br>What is the closest meaning of the word “reliable”?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Careless"
+     },
+     {
+      "k": "B",
+      "t": "Dependable"
+     },
+     {
+      "k": "C",
+      "t": "Shy"
+     },
+     {
+      "k": "D",
+      "t": "Moody"
+     },
+     {
+      "k": "E",
+      "t": "Forgetful"
+     }
+    ],
+    "correct": "B"
+   },
+   {
+    "id": "q19",
+    "no": 19,
+    "prompt": "Which of the following is NOT a characteristic of Rafi?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Outgoing"
+     },
+     {
+      "k": "B",
+      "t": "Reliable"
+     },
+     {
+      "k": "C",
+      "t": "Irresponsible"
+     },
+     {
+      "k": "D",
+      "t": "Generous"
+     },
+     {
+      "k": "E",
+      "t": "Polite"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q20",
+    "no": 20,
+    "prompt": "What does Rafi dream of after he graduates?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Becoming a professional football player"
+     },
+     {
+      "k": "B",
+      "t": "Opening a gym in his hometown"
+     },
+     {
+      "k": "C",
+      "t": "Becoming the headmaster of a school"
+     },
+     {
+      "k": "D",
+      "t": "Working as a pilot for an airline"
+     },
+     {
+      "k": "E",
+      "t": "Becoming a pediatric nurse who takes care of sick children"
+     }
+    ],
+    "correct": "E"
+   }
+  ]
+ },
+ {
+  "tag": "Descriptive",
+  "color": "#7c5cd6",
+  "bg": "#f2eefb",
+  "meta": "Text 5 of 8 · Descriptive Text (Person) · Questions 21–25",
+  "title": "A Young Beekeeper",
+  "passage": [
+   "Alya Rahma is a 16-year-old beekeeper from Banjarnegara. She is petite and energetic, with a long braid and bright eyes. When she works with the bees, she usually wears a white protective suit and a hat with a net. Alya started keeping stingless bees when she was thirteen years old. She was inspired by her uncle, a honey farmer who taught her how to take care of the hives.",
+   "Now, she checks her hives four days a week: thirty minutes before school and one hour in the afternoon. Her hard work has paid off. Last year, she harvested her first honey and sold it at the village market, and this year she won first place in a regional young entrepreneur contest. Despite her success, Alya remains humble and always shares her knowledge with her neighbors. Her patience and love for nature make her an example for young people."
+  ],
+  "questions": [
+   {
+    "id": "q21",
+    "no": 21,
+    "prompt": "What does the text mainly describe?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "The long history of honey in Indonesia"
+     },
+     {
+      "k": "B",
+      "t": "A young beekeeper and her achievements"
+     },
+     {
+      "k": "C",
+      "t": "The rules of a regional entrepreneur contest"
+     },
+     {
+      "k": "D",
+      "t": "The methods used by professional honey sellers"
+     },
+     {
+      "k": "E",
+      "t": "An uncle’s dream of becoming a famous farmer"
+     }
+    ],
+    "correct": "B"
+   },
+   {
+    "id": "q22",
+    "no": 22,
+    "prompt": "Who inspired Alya to start keeping bees?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Her father, a village head"
+     },
+     {
+      "k": "B",
+      "t": "Her teacher, a biology expert"
+     },
+     {
+      "k": "C",
+      "t": "Her best friend, a young entrepreneur"
+     },
+     {
+      "k": "D",
+      "t": "Her uncle, a honey farmer"
+     },
+     {
+      "k": "E",
+      "t": "Her older sister, a market trader"
+     }
+    ],
+    "correct": "D"
+   },
+   {
+    "id": "q23",
+    "no": 23,
+    "prompt": "How often does Alya check her hives every week?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Every day, including Sundays and holidays"
+     },
+     {
+      "k": "B",
+      "t": "Two days a week after school"
+     },
+     {
+      "k": "C",
+      "t": "Only on weekends and school holidays"
+     },
+     {
+      "k": "D",
+      "t": "Once a day, but only on Fridays"
+     },
+     {
+      "k": "E",
+      "t": "Four days a week, twice each day"
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q24",
+    "no": 24,
+    "prompt": "“Last year, she harvested her first honey.” The word “harvested” is closest in meaning to …",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Sold"
+     },
+     {
+      "k": "B",
+      "t": "Lost"
+     },
+     {
+      "k": "C",
+      "t": "Collected"
+     },
+     {
+      "k": "D",
+      "t": "Wasted"
+     },
+     {
+      "k": "E",
+      "t": "Hid"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q25",
+    "no": 25,
+    "prompt": "What can we conclude about Alya from the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Her success comes from patience and hard work"
+     },
+     {
+      "k": "B",
+      "t": "She became a winner without ever working regularly"
+     },
+     {
+      "k": "C",
+      "t": "She prefers to keep her knowledge a secret"
+     },
+     {
+      "k": "D",
+      "t": "She plans to stop keeping bees this year"
+     },
+     {
+      "k": "E",
+      "t": "She keeps bees only for fun and relaxation"
+     }
+    ],
+    "correct": "A"
+   }
+  ]
+ },
+ {
+  "tag": "Recount",
+  "color": "#0e9488",
+  "bg": "#e9f7f5",
+  "meta": "Text 6 of 8 · Recount Text (Fun Run) · Questions 26–30",
+  "title": "My First Charity Fun Run",
+  "passage": [
+   "Last November, my school sent me and two friends, Salma and Raka, to join a five-kilometer charity fun run in our district. It was my first time joining a running event, so I felt both thrilled and anxious.",
+   "Before the event, we trained for four weeks under the guidance of Mr. Dodi, our sports teacher. He taught us how to pace ourselves, breathe regularly, and stretch properly. Every morning, we jogged around the school field and slowly increased our distance.",
+   "On the day of the run, we arrived at the starting line at 6 a.m. The air was cool, and hundreds of people were warming up. At first, my legs felt heavy, but I breathed deeply and followed the pace I had practiced. Surprisingly, I reached the third kilometer without getting tired.",
+   "Near the fourth kilometer, however, I felt a cramp in my leg, so I slowed down and walked for a while. Although I did not finish first, I crossed the finish line and received a finisher’s medal. I returned home sore but proud. That experience taught me that preparation, patience, and perseverance help us finish what we start."
+  ],
+  "questions": [
+   {
+    "id": "q26",
+    "no": 26,
+    "prompt": "What is the purpose of the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To persuade readers to join a charity fun run"
+     },
+     {
+      "k": "B",
+      "t": "To describe the route of the fun run"
+     },
+     {
+      "k": "C",
+      "t": "To explain how to stretch before running"
+     },
+     {
+      "k": "D",
+      "t": "To announce the schedule of the district fun run"
+     },
+     {
+      "k": "E",
+      "t": "To retell the author’s experience joining a charity fun run"
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q27",
+    "no": 27,
+    "prompt": "How did the author feel before the event?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Thrilled and rather anxious"
+     },
+     {
+      "k": "B",
+      "t": "Bored and rather sleepy"
+     },
+     {
+      "k": "C",
+      "t": "Angry and rather disappointed"
+     },
+     {
+      "k": "D",
+      "t": "Calm and rather confident"
+     },
+     {
+      "k": "E",
+      "t": "Sad and rather lonely"
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q28",
+    "no": 28,
+    "prompt": "What happened to the author near the fourth kilometer?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "The author won the race by a few seconds"
+     },
+     {
+      "k": "B",
+      "t": "The author gave up and went home immediately"
+     },
+     {
+      "k": "C",
+      "t": "The author felt a cramp, slowed down, and walked for a while"
+     },
+     {
+      "k": "D",
+      "t": "The author lost the way and ran in the wrong direction"
+     },
+     {
+      "k": "E",
+      "t": "The author was disqualified by the judges"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q29",
+    "no": 29,
+    "prompt": "Which tense is mostly used in the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Simple present tense"
+     },
+     {
+      "k": "B",
+      "t": "Present continuous tense"
+     },
+     {
+      "k": "C",
+      "t": "Simple future tense"
+     },
+     {
+      "k": "D",
+      "t": "Simple past tense"
+     },
+     {
+      "k": "E",
+      "t": "Present perfect tense"
+     }
+    ],
+    "correct": "D"
+   },
+   {
+    "id": "q30",
+    "no": 30,
+    "prompt": "What lesson can we learn from the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Finishing first is the only important thing in a race"
+     },
+     {
+      "k": "B",
+      "t": "Preparation, patience, and perseverance help us finish what we start"
+     },
+     {
+      "k": "C",
+      "t": "Running events are only for professional athletes"
+     },
+     {
+      "k": "D",
+      "t": "Training is unnecessary for people who are strong"
+     },
+     {
+      "k": "E",
+      "t": "Teachers should always run beside their students"
+     }
+    ],
+    "correct": "B"
+   }
+  ]
+ },
+ {
+  "tag": "Procedure",
+  "color": "#c98a1f",
+  "bg": "#fbf1de",
+  "meta": "Text 7 of 8 · Procedure Text (Healthy Food) · Questions 31–35",
+  "title": "How to Make Jackfruit Seed Dip",
+  "passage": [
+   "Many people throw away jackfruit seeds, yet they are rich in fiber and can be turned into a creamy and healthy dip. This recipe serves four people. Prepare twenty jackfruit seeds, two cloves of garlic, two tablespoons of olive oil, the juice of half a lemon, a pinch of salt, and three tablespoons of water. Then, follow these steps:",
+   "<p><b>1. Boil the seeds.</b> Wash the seeds and boil them in a pot of water for thirty minutes until they are tender.</p>",
+   "<p><b>2. Peel the skins.</b> Next, drain the seeds and let them cool. Then, remove the thin brown skins with your fingers.</p>",
+   "<p><b>3. Blend everything.</b> After that, put the seeds, garlic, olive oil, lemon juice, salt, and water into a blender. Blend until the mixture becomes creamy.</p>",
+   "<p><b>4. Adjust the taste.</b> Then, taste the dip and add a little more lemon juice or salt if necessary.</p>",
+   "<p><b>5. Serve and store.</b> Finally, serve the dip with cucumber and carrot sticks. Keep any leftovers in a covered container in the refrigerator and eat them within three days.</p>",
+   "Remember, never eat raw jackfruit seeds, and always let the seeds cool before peeling them so that you do not burn your fingers."
+  ],
+  "questions": [
+   {
+    "id": "q31",
+    "no": 31,
+    "prompt": "What is the main purpose of the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To tell the author’s experience of eating jackfruit"
+     },
+     {
+      "k": "B",
+      "t": "To instruct readers how to make a healthy dip from jackfruit seeds"
+     },
+     {
+      "k": "C",
+      "t": "To describe the history of jackfruit in Indonesia"
+     },
+     {
+      "k": "D",
+      "t": "To persuade readers to open a food stall"
+     },
+     {
+      "k": "E",
+      "t": "To report the results of a school cooking contest"
+     }
+    ],
+    "correct": "B"
+   },
+   {
+    "id": "q32",
+    "no": 32,
+    "prompt": "According to the text, what should we do right after boiling the seeds?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Blend them with garlic and lemon juice at once"
+     },
+     {
+      "k": "B",
+      "t": "Taste the dip and add more salt"
+     },
+     {
+      "k": "C",
+      "t": "Drain them and let them cool"
+     },
+     {
+      "k": "D",
+      "t": "Serve them with cucumber sticks"
+     },
+     {
+      "k": "E",
+      "t": "Store them in the refrigerator for three days"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q33",
+    "no": 33,
+    "prompt": "Why should we let the seeds cool before peeling them?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To make them taste sweeter"
+     },
+     {
+      "k": "B",
+      "t": "To remove the smell of garlic"
+     },
+     {
+      "k": "C",
+      "t": "To make the dip creamier"
+     },
+     {
+      "k": "D",
+      "t": "To keep the seeds from turning brown"
+     },
+     {
+      "k": "E",
+      "t": "So that we do not burn our fingers"
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q34",
+    "no": 34,
+    "prompt": "“Blend until the mixture becomes creamy.”<br>What is the closest meaning of the word “creamy”?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Smooth and thick"
+     },
+     {
+      "k": "B",
+      "t": "Dry and hard"
+     },
+     {
+      "k": "C",
+      "t": "Thin and watery"
+     },
+     {
+      "k": "D",
+      "t": "Bitter and sour"
+     },
+     {
+      "k": "E",
+      "t": "Crunchy and rough"
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q35",
+    "no": 35,
+    "prompt": "Which of the following is a safety precaution mentioned in the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Peel the seeds while they are still boiling"
+     },
+     {
+      "k": "B",
+      "t": "Blend the seeds without boiling them first"
+     },
+     {
+      "k": "C",
+      "t": "Keep leftovers outside the refrigerator for a week"
+     },
+     {
+      "k": "D",
+      "t": "Never eat raw jackfruit seeds"
+     },
+     {
+      "k": "E",
+      "t": "Add as much salt as possible"
+     }
+    ],
+    "correct": "D"
+   }
+  ]
+ },
+ {
+  "tag": "Recount",
+  "color": "#d1477a",
+  "bg": "#fbeaf1",
+  "meta": "Text 8 of 8 · Recount Text (Health Volunteer) · Questions 36–40",
+  "title": "My First Day as a Health Post Volunteer",
+  "passage": [
+   "Two months ago, my class teacher, Mrs. Ratna, asked me to join a volunteer team at the village health post. I was surprised because I had never worked with young children. However, I accepted the invitation.",
+   "For one week, a local midwife, Mrs. Tutik, taught us how to weigh babies, measure their height, and write the results neatly. My mother helped me practice reading the growth chart at home.",
+   "On the day of the event, I arrived early and arranged the scales and record books. When the first toddler came, he started crying loudly and refused to step on the scale. I felt nervous, but I stayed calm and showed him a colorful toy. Soon, he smiled and let me measure him.",
+   "After the event ended, Mrs. Tutik thanked every volunteer, and the mothers applauded. I felt very happy and proud. From that experience, I learned that patience and kindness can help us deal with difficult situations."
+  ],
+  "questions": [
+   {
+    "id": "q36",
+    "no": 36,
+    "prompt": "What is the main purpose of the text?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "To explain how to weigh babies correctly"
+     },
+     {
+      "k": "B",
+      "t": "To describe the buildings of a village health post"
+     },
+     {
+      "k": "C",
+      "t": "To retell the author’s experience as a health post volunteer"
+     },
+     {
+      "k": "D",
+      "t": "To persuade readers to become midwives"
+     },
+     {
+      "k": "E",
+      "t": "To report the results of a national health survey"
+     }
+    ],
+    "correct": "C"
+   },
+   {
+    "id": "q37",
+    "no": 37,
+    "prompt": "What did the volunteers learn from the midwife during the first week?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "How to weigh babies, measure their height, and write the results neatly"
+     },
+     {
+      "k": "B",
+      "t": "How to cook healthy meals for toddlers"
+     },
+     {
+      "k": "C",
+      "t": "How to drive an ambulance safely"
+     },
+     {
+      "k": "D",
+      "t": "How to give injections to children"
+     },
+     {
+      "k": "E",
+      "t": "How to repair broken scales"
+     }
+    ],
+    "correct": "A"
+   },
+   {
+    "id": "q38",
+    "no": 38,
+    "prompt": "What problem did the author face at the event, and how did the author solve it?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "The scales were broken, so the author borrowed new ones"
+     },
+     {
+      "k": "B",
+      "t": "The record books were lost, so the author wrote on paper"
+     },
+     {
+      "k": "C",
+      "t": "Some mothers arrived late, so the author closed the post"
+     },
+     {
+      "k": "D",
+      "t": "A toddler cried and refused to be weighed, so the author showed him a colorful toy"
+     },
+     {
+      "k": "E",
+      "t": "The midwife was absent, so the author sent the toddler home"
+     }
+    ],
+    "correct": "D"
+   },
+   {
+    "id": "q39",
+    "no": 39,
+    "prompt": "What lesson did the author learn from the experience?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "Working with children is easy for everyone"
+     },
+     {
+      "k": "B",
+      "t": "Teachers should always do the hard tasks for students"
+     },
+     {
+      "k": "C",
+      "t": "Volunteers should only work with adults"
+     },
+     {
+      "k": "D",
+      "t": "Being praised is the most important thing"
+     },
+     {
+      "k": "E",
+      "t": "Patience and kindness can help us deal with difficult situations"
+     }
+    ],
+    "correct": "E"
+   },
+   {
+    "id": "q40",
+    "no": 40,
+    "prompt": "Which of the following lists contains verbs in the simple past tense from the third paragraph?",
+    "type": "single",
+    "options": [
+     {
+      "k": "A",
+      "t": "arrive, stay, and show"
+     },
+     {
+      "k": "B",
+      "t": "arrived, stayed, and showed"
+     },
+     {
+      "k": "C",
+      "t": "arriving, crying, and smiling"
+     },
+     {
+      "k": "D",
+      "t": "have arrived, are staying, and will show"
+     },
+     {
+      "k": "E",
+      "t": "arrived, stay, and showing"
+     }
+    ],
+    "correct": "B"
+   }
+  ]
+ }
+];
+
+const STORAGE_KEY = 'latihan_psas1_bing_x_paketc_v1';
+
+let FLAT = [];
+let answers = {};
+let submitted = false;
+let currentIndex = 0;
+let paletteOpen = false;
+let pinEnabled = false;
+
+function buildFlat(){
+  FLAT = [];
+  DATA.forEach(section=>{
+    section.questions.forEach(q=>{
+      FLAT.push(Object.assign({}, q, {_section:section}));
+    });
+  });
+}
+
+function isAnsweredQ(q){
+  if(q.type==='matrix'){
+    const a = answers[q.id]||{};
+    return Object.keys(a).length===q.statements.length;
+  }
+  if(q.type==='essay') return !!((answers[q.id]||'').trim());
+  if(q.type==='multi') return !!(answers[q.id] && answers[q.id].length>0);
+  return !!answers[q.id];
+}
+
+function arraysEqual(a,b){
+  if(a.length!==b.length) return false;
+  const sa=[...a].sort(), sb=[...b].sort();
+  return sa.every((v,i)=>v===sb[i]);
+}
+
+function computeResult(q){
+  if(q.type==='essay') return {earned:0,total:0};
+  if(q.type==='single'){
+    const ok = answers[q.id]===q.correct;
+    return {earned: ok?1:0, total:1};
+  }
+  if(q.type==='multi'){
+    const ok = arraysEqual(answers[q.id]||[], q.correct);
+    return {earned: ok?1:0, total:1};
+  }
+  const chosen = answers[q.id]||{};
+  let earned = 0;
+  q.statements.forEach((s,i)=>{ if(chosen[i]===s.correct) earned++; });
+  return {earned, total:q.statements.length};
+}
+
+/* ---------- render soal ---------- */
+const stage = document.getElementById('stage');
+
+function applyPinLayout(){
+  const card = stage.querySelector('.q-card');
+  const passageEl = stage.querySelector('.passage');
+  if(pinEnabled){
+    stage.classList.add('pin-mode');
+    const navH = document.querySelector('.nav-bar').offsetHeight;
+    if(card) card.style.bottom = navH+'px';
+    requestAnimationFrame(()=>{
+      if(card && passageEl) passageEl.style.paddingBottom = (card.offsetHeight + navH + 20)+'px';
+    });
+  } else {
+    stage.classList.remove('pin-mode');
+    if(card) card.style.bottom = '';
+    if(passageEl) passageEl.style.paddingBottom = '';
+  }
+}
+window.addEventListener('resize', ()=>{ if(pinEnabled) applyPinLayout(); });
+
+function renderStage(){
+  const q = FLAT[currentIndex];
+  const section = q._section;
+  stage.innerHTML = '';
+  stage.style.setProperty('--sc', section.color);
+
+  const head = document.createElement('div');
+  head.className='stage-head';
+  head.innerHTML = `
+    <span class="genre-tag" style="background:${section.bg}; color:${section.color};">${section.tag}</span>
+    <span class="stage-index">Question ${currentIndex+1} of ${FLAT.length}</span>
+  `;
+  stage.appendChild(head);
+
+  const passage = document.createElement('div');
+  passage.className='passage';
+  passage.style.borderLeftColor = section.color;
+  passage.innerHTML = `
+    <div class="meta">${section.meta}</div>
+    <h3>${section.title}</h3>
+    ${section.passage.map(p=> p.charAt(0)==='<' ? p : `<p>${p}</p>`).join('')}
+  `;
+  stage.appendChild(passage);
+
+  const card = document.createElement('div');
+  card.className='q-card';
+  card.id='card-'+q.id;
+
+  const top = document.createElement('div');
+  top.className='q-top';
+  top.innerHTML = `
+    <div class="q-num" style="background:${section.bg}; color:${section.color};">${currentIndex+1}</div>
+    <div class="q-prompt">${q.prompt}</div>
+    <button type="button" class="pin-toggle ${pinEnabled?'active':''}" id="pinToggleBtn">
+      <span class="pin-ic">&#128204;</span><span>${pinEnabled ? 'Pinned' : 'Pin'}</span>
+    </button>
+  `;
+  top.querySelector('#pinToggleBtn').addEventListener('click', ()=>{
+    pinEnabled = !pinEnabled;
+    applyPinLayout();
+    const btn = document.getElementById('pinToggleBtn');
+    btn.classList.toggle('active', pinEnabled);
+    btn.innerHTML = `<span class="pin-ic">&#128204;</span><span>${pinEnabled ? 'Pinned' : 'Pin'}</span>`;
+  });
+  card.appendChild(top);
+
+  if(q.hint){
+    const hint = document.createElement('div');
+    hint.className='q-hint';
+    hint.textContent = q.hint;
+    card.appendChild(hint);
+  }
+
+  if(q.type==='single' || q.type==='multi'){
+    const multi = q.type==='multi';
+    const opts = document.createElement('div');
+    opts.className='options';
+    q.options.forEach(o=>{
+      const lbl = document.createElement('label');
+      lbl.className='opt';
+      lbl.dataset.key=o.k;
+      const isChecked = multi ? (answers[q.id]||[]).includes(o.k) : answers[q.id]===o.k;
+      lbl.innerHTML = `<input type="${multi?'checkbox':'radio'}" name="${q.id}" value="${o.k}" ${isChecked?'checked':''} ${submitted?'disabled':''}> <span class="opt-text-wrap"><span><b>${o.k}.</b> ${o.t}</span></span>`;
+      if(isChecked && !submitted) lbl.classList.add('selected');
+      if(submitted) lbl.classList.add('locked');
+      lbl.querySelector('input').addEventListener('change', ()=>{
+        if(multi){
+          const cur = new Set(answers[q.id]||[]);
+          if(lbl.querySelector('input').checked) cur.add(o.k); else cur.delete(o.k);
+          answers[q.id]=Array.from(cur).sort();
+        } else {
+          answers[q.id]=o.k;
+        }
+        card.querySelectorAll('.opt').forEach(l=>{
+          const key = l.dataset.key;
+          const sel = multi ? (answers[q.id]||[]).includes(key) : answers[q.id]===key;
+          l.classList.toggle('selected', !!sel);
+        });
+        updateProgress(); renderPalette(); saveState();
+      });
+      opts.appendChild(lbl);
+    });
+    card.appendChild(opts);
+  }
+
+  if(q.type==='essay'){
+    const ta = document.createElement('textarea');
+    ta.className='essay-box'; ta.rows=4; ta.placeholder='Write your answer here...';
+    ta.value = answers[q.id]||''; ta.disabled = submitted;
+    ta.addEventListener('input', ()=>{ answers[q.id]=ta.value; updateProgress(); renderPalette(); saveState(); });
+    card.appendChild(ta);
+    if(submitted){
+      const note = document.createElement('div');
+      note.className='answer-note show';
+      note.style.background='var(--good-bg)'; note.style.color='#14573b';
+      note.innerHTML = '<b style="color:var(--good)">Model answer:</b> '+q.model;
+      card.appendChild(note);
+    }
+  }
+
+  if(q.type==='matrix'){
+    const box = document.createElement('div');
+    box.className='matrix';
+    const table = document.createElement('table');
+    table.innerHTML = `<thead><tr><th>Statement</th><th>${q.cols[0]}</th><th>${q.cols[1]}</th></tr></thead>`;
+    const tbody = document.createElement('tbody');
+    q.statements.forEach((s,i)=>{
+      const tr = document.createElement('tr');
+      const chosenVal = (answers[q.id]||{})[i];
+      const dis = submitted ? 'disabled' : '';
+      tr.innerHTML = `
+        <td class="stmt">${i+1}. ${s.t}</td>
+        <td class="pick"><input type="radio" name="${q.id}-${i}" value="${q.cols[0]}" ${chosenVal===q.cols[0]?'checked':''} ${dis}></td>
+        <td class="pick"><input type="radio" name="${q.id}-${i}" value="${q.cols[1]}" ${chosenVal===q.cols[1]?'checked':''} ${dis}></td>
+      `;
+      tr.querySelectorAll('input').forEach(inp=>{
+        inp.addEventListener('change', ()=>{
+          if(!answers[q.id]) answers[q.id]={};
+          answers[q.id][i]=inp.value;
+          updateProgress(); renderPalette(); saveState();
+        });
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    box.appendChild(table);
+    card.appendChild(box);
+  }
+
+  stage.appendChild(card);
+  applyPinLayout();
+  updateNavButtons();
+}
+
+/* ---------- palette & progress ---------- */
+const paletteGrid = document.getElementById('paletteGrid');
+function renderPalette(){
+  paletteGrid.innerHTML='';
+  FLAT.forEach((q,i)=>{
+    const btn = document.createElement('button');
+    btn.type='button';
+    btn.className='pnum';
+    btn.textContent = i+1;
+    if(i===currentIndex) btn.classList.add('pn-current');
+    if(isAnsweredQ(q)) btn.classList.add('pn-answered');
+    btn.addEventListener('click', ()=>{
+      currentIndex = i;
+      renderStage(); renderPalette(); saveState();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    paletteGrid.appendChild(btn);
+  });
+}
+
+document.getElementById('paletteToggleBtn').addEventListener('click', ()=>{
+  paletteOpen = !paletteOpen;
+  document.getElementById('palettePanel').classList.toggle('open', paletteOpen);
+});
+
+document.getElementById('hideBarBtn').addEventListener('click', function(){
+  const hidden = document.querySelector('.progress-shell').classList.toggle('bar-hidden');
+  this.querySelector('span').textContent = hidden ? 'Show Bar' : 'Hide Bar';
+});
+
+function updateProgress(){
+  const answered = FLAT.filter(isAnsweredQ).length;
+  document.getElementById('progressFill').style.width = Math.round((answered/FLAT.length)*100)+'%';
+  document.getElementById('progressLabel').textContent = `${answered} / ${FLAT.length} answered`;
+}
+
+function updateNavButtons(){
+  document.getElementById('prevBtn').disabled = currentIndex===0;
+  document.getElementById('nextBtn').disabled = currentIndex===FLAT.length-1;
+  document.getElementById('submitBtn').style.display = currentIndex===FLAT.length-1 ? '' : 'none';
+}
+
+function goTo(i){
+  currentIndex = i;
+  renderStage(); renderPalette(); updateProgress(); saveState();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('prevBtn').addEventListener('click', ()=>{ if(currentIndex>0) goTo(currentIndex-1); });
+document.getElementById('nextBtn').addEventListener('click', ()=>{ if(currentIndex<FLAT.length-1) goTo(currentIndex+1); });
+
+/* ---------- penilaian ---------- */
+function computeScore(){
+  let earned=0, total=0;
+  FLAT.forEach(q=>{ const r=computeResult(q); earned+=r.earned; total+=r.total; });
+  return {earned, total, nilai: Math.round((earned/total)*100)};
+}
+
+function showResults(){
+  const {earned,total,nilai} = computeScore();
+  document.getElementById('scoreBig').textContent = nilai;
+  document.getElementById('scoreSub').textContent = `Final Score (0-100) · ${earned} / ${total} points (multiple choice)`;
+  const msg = document.getElementById('scoreMsg');
+  msg.textContent = nilai > 75
+    ? '🎉 Great job! You got an excellent score.'
+    : '💪 Keep practicing — you will do even better next time.';
+  msg.style.color = nilai > 75 ? 'var(--good)' : 'var(--navy)';
+  msg.style.background = nilai > 75 ? 'var(--good-bg)' : '#eef0fb';
+  document.getElementById('resultsBox').classList.add('show');
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('resetBtn').style.display = '';
+}
+
+function grade(){
+  if(submitted) return;
+  submitted = true;
+  showResults();
+  renderStage(); renderPalette(); saveState();
+  document.getElementById('resultsBox').scrollIntoView({behavior:'smooth', block:'start'});
+  saveResultToLms();
+}
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  if(submitted) return;
+  if(!requireIdentity()) return;
+  const unanswered = FLAT.length - FLAT.filter(isAnsweredQ).length;
+  document.getElementById('confirmMsg').innerHTML = unanswered>0
+    ? `You still have <b>${unanswered} unanswered question${unanswered>1?'s':''}</b>.<br>Are you sure you want to submit now?`
+    : `You have answered all <b>${FLAT.length} questions</b>.<br>Are you sure you want to submit now?`;
+  document.getElementById('confirmModal').classList.add('show');
+});
+document.getElementById('cancelSubmitBtn').addEventListener('click', ()=>{
+  document.getElementById('confirmModal').classList.remove('show');
+});
+document.getElementById('confirmSubmitBtn').addEventListener('click', ()=>{
+  document.getElementById('confirmModal').classList.remove('show');
+  grade();
+});
+
+function resetQuiz(){
+  answers = {};
+  submitted = false;
+  currentIndex = 0;
+  lmsNewAttempt();
+  document.getElementById('resultsBox').classList.remove('show');
+  document.getElementById('submitBtn').disabled = false;
+  document.getElementById('resetBtn').style.display = 'none';
+  renderStage(); renderPalette(); updateProgress();
+  saveState();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+/* ---------- simpan progres di browser (localStorage) ---------- */
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({answers, currentIndex, submitted, lmsSaved, attemptId}));
+  }catch(e){ /* localStorage tidak tersedia, abaikan */ }
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+
+/* ================================================================
+   KONEKSI LMS — kirim nama, kelas & nilai ke tabel hasil_worksheet (Supabase)
+   Format sama dengan worksheet lain, jadi muncul di guru.html > Hasil Worksheet.
+   ================================================================ */
+const SUPABASE_URL = "https://sviftypadyorgalehzxh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_nJt3-cCaD-ejip456YgBbQ_KTZ2FjRC";
+const WORKSHEET_SLUG = "latihan-psas1-bing-x-paket-c";   // juga dipakai di guru.html (KNOWN_WORKSHEET_SLUGS)
+const NILAI_SKALA_100 = true;   // true: simpan nilai 0-100 (nilai_maks=100). false: simpan jumlah benar / jumlah soal.
+const IDENT_KEY = STORAGE_KEY + '_ident';
+
+const lmsClient = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+let lmsProfile = null;      // { id, nama, kelas } kalau siswa sudah login LMS
+let lmsSaved = false;       // hasil percobaan ini sudah masuk ke LMS?
+let lmsSaving = false;
+let rpcAvailable = true;
+
+function newUuid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c=>{ const r=Math.random()*16|0; return (c==='x'?r:(r&3|8)).toString(16); });
+}
+let attemptId = newUuid();
+
+function escHtml(t){
+  return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function plainText(h, max){
+  const t = String(h||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  return (max && t.length>max) ? t.slice(0,max-1).trim()+'…' : t;
+}
+
+/* ---------- identitas ---------- */
+function readIdentity(){
+  if(lmsProfile && lmsProfile.nama) return { nama: lmsProfile.nama, kelas: lmsProfile.kelas || '' , login:true };
+  const nama = document.getElementById('identNama').value.trim();
+  const kelas = document.getElementById('identKelas').value.trim();
+  if(!nama || !kelas) return null;
+  return { nama, kelas, login:false };
+}
+function showIdentWarn(msg){
+  const w = document.getElementById('identWarn');
+  w.textContent = msg; w.style.display = msg ? '' : 'none';
+}
+function requireIdentity(){
+  if(readIdentity()){ showIdentWarn(''); return true; }
+  const nama = document.getElementById('identNama').value.trim();
+  showIdentWarn(!nama ? 'Isi dulu Nama kamu sebelum Submit.' : 'Isi dulu Kelas kamu sebelum Submit.');
+  document.getElementById('identCard').scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById(!nama ? 'identNama' : 'identKelas').focus();
+  return false;
+}
+function renderIdentity(){
+  const fields = document.getElementById('identFields');
+  const note = document.getElementById('identNote');
+  if(lmsProfile){
+    fields.style.display = 'none';
+    note.innerHTML = '<span class="ok">✅ Masuk sebagai ' + escHtml(lmsProfile.nama || '') +
+      (lmsProfile.kelas ? ' · Kelas ' + escHtml(lmsProfile.kelas) : '') +
+      ' — nilai tersimpan di akunmu.</span>';
+  }
+}
+function lockIdentity(lock){
+  ['identNama','identKelas'].forEach(id=>{ document.getElementById(id).disabled = lock; });
+}
+function saveIdentLocal(){
+  try{ localStorage.setItem(IDENT_KEY, JSON.stringify({
+    nama: document.getElementById('identNama').value, kelas: document.getElementById('identKelas').value })); }catch(e){}
+}
+function loadIdentLocal(){
+  try{
+    const v = JSON.parse(localStorage.getItem(IDENT_KEY) || 'null');
+    if(v){ document.getElementById('identNama').value = v.nama || ''; document.getElementById('identKelas').value = v.kelas || ''; }
+  }catch(e){}
+}
+
+async function detectLmsLogin(){
+  if(!lmsClient) return;
+  try{
+    const { data:{ user } } = await lmsClient.auth.getUser();
+    if(!user) return;
+    const { data: profile } = await lmsClient.from('profiles')
+      .select('id, nama, kelas:kelas_id ( nama )').eq('id', user.id).single();
+    if(!profile) return;
+    lmsProfile = { id: profile.id, nama: profile.nama, kelas: profile.kelas ? profile.kelas.nama : '' };
+    renderIdentity();
+  }catch(e){ /* dibuka tanpa login LMS: isian manual tetap jalan */ }
+}
+async function loadKelasOptions(){
+  if(!lmsClient) return;
+  try{
+    const { data } = await lmsClient.from('kelas').select('nama').order('nama');
+    document.getElementById('identKelasList').innerHTML = (data||[]).map(k=>'<option value="'+escHtml(k.nama)+'">').join('');
+  }catch(e){ /* kelas tetap bisa diketik bebas */ }
+}
+
+/* ---------- status simpan ---------- */
+function setSaveStatus(kind, html, withRetry){
+  const el = document.getElementById('saveStatus');
+  el.className = 'save-status ' + kind;
+  el.innerHTML = html + (withRetry ? '<button type="button" id="retrySaveBtn">Kirim ulang</button>' : '');
+  el.style.display = '';
+  const b = document.getElementById('retrySaveBtn');
+  if(b) b.addEventListener('click', saveResultToLms);
+}
+
+/* ---------- susun & kirim hasil ---------- */
+function buildPayload(ident){
+  const { earned, total, nilai } = computeScore();
+  const keyText = (q, k)=>{
+    if(!k) return '(kosong)';
+    const o = q.options.find(x=>x.k===k);
+    return k + (o ? '. ' + plainText(o.t, 120) : '');
+  };
+  const parts = DATA.map((sec, i)=>{
+    let c = 0;
+    const details = sec.questions.map(q=>{
+      const sel = answers[q.id];
+      const ok = sel === q.correct;
+      if(ok) c++;
+      return { label: 'No. ' + q.no + ' — ' + plainText(q.prompt, 90), your: keyText(q, sel), correct: keyText(q, q.correct), ok };
+    });
+    return { name: 'Text ' + (i+1) + ' — ' + sec.title, correct: c, total: sec.questions.length, details };
+  });
+  return {
+    jenis: 'individu', nama: ident.nama, anggota: null, kelas: ident.kelas,
+    nilai: NILAI_SKALA_100 ? nilai : earned,
+    nilai_maks: NILAI_SKALA_100 ? 100 : total,
+    status: 'selesai',
+    jawaban: parts
+  };
+}
+
+async function persistToLms(ident){
+  if(!lmsClient) return { ok:false, message:'koneksi ke LMS tidak tersedia (pustaka Supabase gagal dimuat — cek internet).' };
+  const p = buildPayload(ident);
+  try{
+    if(rpcAvailable){
+      const { error } = await lmsClient.rpc('simpan_hasil_worksheet', {
+        p_id: attemptId, p_slug: WORKSHEET_SLUG, p_jenis: p.jenis, p_nama: p.nama, p_anggota: p.anggota,
+        p_kelas: p.kelas, p_nilai: p.nilai, p_nilai_maks: p.nilai_maks, p_status: p.status, p_jawaban: p.jawaban
+      });
+      if(!error) return { ok:true, p };
+      const txt = (error.code||'') + ' ' + (error.message||'');
+      if(/PGRST202|PGRST203|42883|schema cache|could not find the function|best candidate function/i.test(txt)) rpcAvailable = false;
+      else throw error;
+    }
+    const { error } = await lmsClient.from('hasil_worksheet').insert({
+      id: attemptId, worksheet_slug: WORKSHEET_SLUG, jenis: p.jenis, nama: p.nama, anggota: p.anggota, kelas: p.kelas,
+      nilai: p.nilai, nilai_maks: p.nilai_maks, status: p.status,
+      siswa_id: lmsProfile ? lmsProfile.id : null, jawaban: p.jawaban
+    });
+    if(error) throw error;
+    return { ok:true, p };
+  }catch(err){
+    console.error('Simpan LMS gagal:', err);
+    return { ok:false, message: (err && err.message) || 'kesalahan jaringan' };
+  }
+}
+
+async function saveResultToLms(){
+  if(!submitted || lmsSaved || lmsSaving) return;
+  const ident = readIdentity();
+  if(!ident){
+    showIdentWarn('Nama dan Kelas wajib diisi supaya nilaimu masuk ke guru.');
+    setSaveStatus('warn', '⚠️ Nilai BELUM terkirim ke guru — lengkapi Nama &amp; Kelas di atas, lalu klik ', true);
+    return;
+  }
+  showIdentWarn('');
+  lmsSaving = true;
+  setSaveStatus('wait', '⏳ Mengirim nilai ke guru…', false);
+  const r = await persistToLms(ident);
+  lmsSaving = false;
+  if(r.ok){
+    lmsSaved = true; saveIdentLocal(); saveState(); lockIdentity(true);
+    setSaveStatus('ok', '✅ Nilai tersimpan di LMS atas nama <b>' + escHtml(ident.nama) + '</b>' +
+      (ident.kelas ? ' (kelas ' + escHtml(ident.kelas) + ')' : '') + '. Guru bisa melihat hasilnya di Hasil Worksheet.', false);
+  }else{
+    setSaveStatus('err', '❌ Nilai gagal terkirim: ' + escHtml(r.message) + '. Jawabanmu aman di perangkat ini — ', true);
+  }
+}
+
+function lmsNewAttempt(){
+  attemptId = newUuid(); lmsSaved = false; lmsSaving = false;
+  const el = document.getElementById('saveStatus'); el.style.display = 'none'; el.innerHTML = '';
+  lockIdentity(false); showIdentWarn('');
+}
+
+function lmsAfterInit(){
+  loadIdentLocal();
+  ['identNama','identKelas'].forEach(id=>document.getElementById(id).addEventListener('input', ()=>{ saveIdentLocal(); showIdentWarn(''); }));
+  loadKelasOptions();
+  if(submitted && lmsSaved){
+    lockIdentity(true);
+    setSaveStatus('ok', '✅ Nilai untuk percobaan ini sudah tersimpan di LMS.', false);
+  }
+  detectLmsLogin().then(()=>{
+    if(submitted && !lmsSaved) saveResultToLms();   // halaman dibuka ulang sebelum nilai sempat terkirim
+  });
+}
+
+/* ---------- mulai: langsung masuk soal ---------- */
+(function init(){
+  buildFlat();
+  const saved = loadState();
+  if(saved && saved.answers){
+    answers = saved.answers;
+    currentIndex = Math.min(saved.currentIndex||0, FLAT.length-1);
+    submitted = !!saved.submitted;
+    lmsSaved = !!saved.lmsSaved;
+    if(saved.attemptId) attemptId = saved.attemptId;
+  }
+  if(submitted) showResults();
+  renderStage();
+  renderPalette();
+  updateProgress();
+  if(!submitted) saveState();
+  lmsAfterInit();
+})();
+</script>
+</body>
+</html>
