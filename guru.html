@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>try{document.documentElement.setAttribute("data-theme", localStorage.getItem("lms_theme")==="dark"?"dark":"light");}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth/mammoth.browser.min.js"></script>
 <script src="assets/soal-import.js"></script>
 <style>
@@ -347,6 +348,31 @@
             <tbody id="grade-container"></tbody>
           </table>
           <div id="grade-empty-slot"></div>
+        </div>
+
+        <!-- ===== REKAP SEMUA NILAI (unduh Excel satu sheet, per kelas) ===== -->
+        <div class="gs-section" id="section-rekapsemua">
+          <div class="page-header"><div class="eyebrow">Dashboard Guru</div><h1>Download Semua Nilai</h1></div>
+          <div class="hint">Unduh seluruh nilai LMS dalam <b>satu file Excel, satu sheet</b>, disusun <b>per kelas</b> (X → XI → XII). Setiap kelas punya blok sendiri berisi: <b>Input Manual</b> (Input Nilai Massal), <b>Ujian Online</b> (Bank Soal &amp; Ujian HTML mandiri), dan <b>Worksheet Individu</b>, lengkap dengan rata-rata per siswa dan rata-rata/tertinggi/terendah per kelas. Jika <b>Bintang</b> dicentang, tiap bintang ditambahkan sebagai nilai tambahan (default 0,1 per bintang) ke <b>NILAI AKHIR</b> = rata-rata + bonus bintang. Nilai di bawah KKM 75 diberi warna merah.</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin:14px 0 8px;">
+            <div class="form-field" style="margin-bottom:0;">
+              <label for="rekapSemuaKelas">Kelas</label>
+              <select id="rekapSemuaKelas"><option value="all">Semua Kelas</option></select>
+            </div>
+          </div>
+          <div style="display:flex; gap:18px; flex-wrap:wrap; margin:8px 0 16px; font-size:14px;">
+            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="rekapSemuaM" checked style="width:auto;"> Input manual</label>
+            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="rekapSemuaU" checked style="width:auto;"> Ujian online</label>
+            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="rekapSemuaW" checked style="width:auto;"> Worksheet individu</label>
+            <label style="display:flex; align-items:center; gap:6px;"><input type="checkbox" id="rekapSemuaB" checked style="width:auto;"> ⭐ Bintang sebagai nilai tambahan</label>
+            <label style="display:flex; align-items:center; gap:6px;">Nilai per bintang <input type="number" id="rekapSemuaRate" value="0.1" step="0.01" min="0" style="width:80px; padding:6px 8px;"></label>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+            <button class="btn-primary" id="btnRekapSemuaDownload" type="button" style="width:auto; padding:10px 20px;">⬇️ Download Excel (1 Sheet)</button>
+            <button class="btn-secondary-sm" id="btnRekapSemuaMuat" type="button">👁️ Pratinjau Ringkasan</button>
+          </div>
+          <div id="rekapSemuaStatus" style="font-size:13.5px; margin:8px 0;"></div>
+          <div id="rekapSemuaPreview"></div>
         </div>
 
         <!-- ===== OBROLAN KELAS ===== -->
@@ -5121,6 +5147,7 @@
 </script>
 
 <div class="action-menu" id="siswaActionMenu"></div>
+<script src="assets/rekap-semua.js"></script>
 
 </body>
 </html>
